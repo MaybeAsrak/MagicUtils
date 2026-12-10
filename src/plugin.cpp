@@ -1759,7 +1759,8 @@ if (a_proje->GetActorCause()) {
                 struct arrowImpactHook {
             static void thunk(RE::ArrowProjectile* a_AP, RE::TESObjectREFR* a_Target, void* a_arg3, float effective_toggle, float arg_unk) {
 
-                auto* shooter = a_AP->GetProjectileRuntimeData().actorCause.get()->actor.get().get();
+                const auto& cause = a_AP->GetProjectileRuntimeData().actorCause;
+                const auto shooter = cause ? cause->actor.get() : nullptr;
             if (shooter && *Settings::BowEnchantFix) {
                 //a_AP->GetProjectileRuntimeData().power =
                 //    shooter->AsActorValueOwner()->GetActorValue(RE::ActorValue::kLeftMobilityCondition);
