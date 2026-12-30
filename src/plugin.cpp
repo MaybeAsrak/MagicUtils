@@ -465,6 +465,20 @@ struct Hooks {
             } else {
                 CastSpellsWeapon(8, attacker, weapon, attacker);
             }
+
+            if (a_victim->IsDead()) return;
+            std::uint8_t whenHit = 25;
+            if (hit.flags.any(RE::HitData::Flag::kCritical)) {
+                whenHit = 21;
+            } else if (hit.flags.any(RE::HitData::Flag::kSneakAttack)) {
+                whenHit = 23;
+            }
+            CastSpellsWeapon(whenHit, a_victim, weapon, attacker);
+
+            std::vector<RE::SpellItem*> onSelf;
+            RE::HandleEntryPoint(RE::PerkEntryPoint::kApplyCombatHitSpell, a_victim, &onSelf, "CastSpell",
+                                 static_cast<std::uint8_t>(whenHit + 1), {weapon, attacker});
+            CastSpellsPerk(onSelf, a_victim, a_victim);
         }
         static inline REL::Relocation<decltype(thunk)> func;
     };
