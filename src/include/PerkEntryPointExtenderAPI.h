@@ -136,7 +136,7 @@ namespace PerkEntryPointExtenderAPI
 		if (API == nullptr) {
             //RE::ConsoleLog::GetSingleton()->Print("Hello, total failure!");
 
-			//logger::critical("PerkEntryPointExtender.dll not found, API will remain non functional.");
+			if (static bool once = true; std::exchange(once, false)) SKSE::log::error("PerkEntryPointExtender.dll not found");
 			return nullptr;
 		}
 
@@ -151,11 +151,7 @@ namespace PerkEntryPointExtenderAPI
 
 		}
 		else {
-			if (static unsigned int once = 0; once++ == 0) 
-			//RE::ConsoleLog::GetSingleton()->Print("Hello, minor failure!");
-
-				//logger::critical("Unsuccessful module and request, PEPE");
-
+			if (static bool once = true; std::exchange(once, false)) SKSE::log::error("PerkEntryPointExtender.dll is too old");
 			return nullptr;
 		}
 

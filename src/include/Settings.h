@@ -12,6 +12,9 @@ public:
     static inline bSetting CreatureWeaponSpeedBaseValueZero{"Patches", "CreatureWeaponSpeedBaseValueZero", false};
     static inline bSetting CreatureWeaponSpeedDefaultMessage{"Patches", "CreatureWeaponSpeedDefaultMessage", true};
 
+    static inline bSetting ShowCostsInMagicMenu{"Patches", "ShowCostsInMagicMenu", true};
+    static inline fSetting CreatureWeaponSpeedMinimum{"Patches", "CreatureWeaponSpeedMinimum", 0.25f};
+    static inline sSetting BaseAttackSpeedAbility{"Patches", "BaseAttackSpeedAbility", ""};
     static inline bSetting MultiHitFix{"Patches", "MultiHitFix", true};
     static inline fSetting PowerAttackingForcedMovement{"Patches", "PowerAttackingForcedMovement", 75.0f};
 
@@ -26,6 +29,10 @@ public:
     static inline bSetting BowEnchantFix{"Patches", "BowEnchantFix", true};
     static inline bSetting PowerAttackEnchant{"Patches", "PowerAttackEnchant", true};
     static inline fSetting PowerAttackEnchantBaseMag{"Patches", "PowerAttackEnchantBaseMag", 2.0f};
+    static inline bSetting PowerAttackEnchantNPCs{"Patches", "PowerAttackEnchantNPCs", true};
+    static inline bSetting PowerAttackEnchantRequiresPerk{"Patches", "PowerAttackEnchantRequiresPerk", false};
+    static inline fSetting PowerAttackEnchantExtraCost{"Patches", "PowerAttackEnchantExtraCost", 0.0f};
+    static inline fSetting PowerAttackEnchantMagickaShare{"Patches", "PowerAttackEnchantMagickaShare", 0.0f};
     static inline bSetting UseVanillaAV{"Patches", "UseVanillaAV", true};   
 
     static inline bSetting CastingDrainsStamina{"Patches", "CastingDrainsStamina", false};   
@@ -39,9 +46,9 @@ public:
     static inline fSetting ScalingMovementSpeedMinValue{"Patches", "ScalingMovementSpeedMinValue", 0.0f};
     static inline fSetting ScalingMovementSpeedMaxValue{"Patches", "ScalingMovementSpeedMaxValue", 85.0f};   
     static inline fSetting ScalingStaminaRegenMinValue{"Patches", "ScalingStaminaRegenMinValue", 0.0f};
-    static inline fSetting ScalingStaminaRegenMaxValue{"Patches", "ScalingStaminaRegenMaxValue", 25000.0f};   
+    static inline fSetting ScalingStaminaRegenMaxValue{"Patches", "ScalingStaminaRegenMaxValue", 50.0f};   
     static inline fSetting ScalingAttackDamageMinValue{"Patches", "ScalingAttackDamageMinValue", 0.0f};
-    static inline fSetting ScalingAttackDamageMaxValue{"Patches", "ScalingAttackDamageMaxValue", 25.0f};   
+    static inline fSetting ScalingAttackDamageMaxValue{"Patches", "ScalingAttackDamageMaxValue", 0.5f};   
     static inline fSetting ScalingSpellCostMinValue{"Patches", "ScalingSpellCostMinValue", 0.0f};
     static inline fSetting ScalingSpellCostMaxValue{"Patches", "ScalingSpellCostMaxValue", 25.0f};   
        
@@ -69,10 +76,11 @@ public:
                 try {
                     setting->load(table);
                 } catch (const std::exception& e) {
-                    //logs::warn(fmt::runtime(e.what()));
+                    SKSE::log::warn("aTweaks.toml {}", e.what());
                 }
             }
         } catch (const toml::parse_error& e) {
+            SKSE::log::error("aTweaks.toml: {}", e.description());
             //std::ostringstream ss;
             //ss
             //    << "Error parsing file \'" << *e.source().path
