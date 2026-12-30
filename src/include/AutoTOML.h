@@ -119,9 +119,9 @@ namespace AutoTOML
 			void do_load(const toml::table& a_table) override
 			{
 				const auto& node = a_table[group()][key()];
-				const auto val = node.as<value_type>();
+				const auto val = node.value<value_type>();
 				if (val) {
-					_value = val->get();
+					_value = *val;
 				} else {
 					string_t err;
 					err += '[';
