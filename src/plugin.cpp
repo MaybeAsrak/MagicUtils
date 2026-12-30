@@ -557,7 +557,13 @@ struct Hooks {
     struct StartDying {
         static bool thunk(RE::Character* a_victim, RE::Character* a_killer) {
             const bool dies = func(a_victim, a_killer);
-            if (dies && a_killer) CastSpellsTarget(3, a_killer, a_victim);
+            if (dies && a_killer) {
+                CastSpellsTarget(3, a_killer, a_victim);
+
+                std::vector<RE::SpellItem*> onSelf;
+                RE::HandleEntryPoint(RE::PerkEntryPoint::kApplyBashingSpell, a_killer, &onSelf, "CastSpell", 12, {a_victim});
+                CastSpellsPerk(onSelf, a_killer, a_killer);
+            }
             return dies;
         }
         static inline REL::Relocation<decltype(thunk)> func;
